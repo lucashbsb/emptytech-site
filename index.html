@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmptyTech · Software sob medida para pequenas empresas</title>
+<meta name="description" content="Sistemas web, automações, sites e consultoria em tecnologia para pequenas empresas. Brasília/DF.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E6E6E'/%3E%3Crect x='17' y='17' width='30' height='30' rx='5' fill='none' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0B2A33; --ink-2:#2B4650; --muted:#5B6670; --line:#E2E8EA;
+    --teal:#0E6E6E; --teal-d:#0A5555; --teal-l:#E7F3F2;
+    --amber:#E08A1E; --amber-l:#FDF3E3; --bg:#FBFBF9; --white:#fff;
+    --r:14px; --sh:0 1px 2px rgba(11,42,51,.06), 0 8px 28px rgba(11,42,51,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* topo */
+  header{position:sticky;top:0;z-index:10;background:rgba(251,251,249,.86);backdrop-filter:saturate(1.4) blur(10px);
+         border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+  .logo i{width:26px;height:26px;border:4px solid var(--teal);border-radius:7px;display:inline-block}
+  .logo b{font-weight:800}
+  .logo span{color:var(--teal)}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--ink-2)}
+  .nav ul a{text-decoration:none}
+  .nav ul a:hover{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 20px;font:inherit;
+       font-weight:650;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .12s, background .12s}
+  .btn:active{transform:translateY(1px)}
+  .btn-p{background:var(--teal);color:#fff}
+  .btn-p:hover{background:var(--teal-d)}
+  .btn-g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .btn-g:hover{box-shadow:inset 0 0 0 1.5px var(--teal);color:var(--teal)}
+  .nav .btn{padding:9px 16px;font-size:14px}
+
+  /* destaque */
+  .hero{padding:76px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .tag{display:inline-block;background:var(--teal-l);color:var(--teal);font-weight:650;font-size:13px;
+       padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(34px,4.6vw,54px);line-height:1.07;letter-spacing:-.03em;margin:0 0 18px}
+  h1 em{font-style:normal;color:var(--teal)}
+  .lead{font-size:18.5px;color:var(--ink-2);max-width:34em;margin:0 0 28px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .ok{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:14px}
+  .ok b{color:var(--amber)}
+
+  /* ilustração: quadro de oportunidades */
+  .mock{background:var(--white);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line);overflow:hidden}
+  .mock-top{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:#F6F8F9}
+  .mock-top i{width:9px;height:9px;border-radius:50%;background:#D5DCE0}
+  .mock-top b{margin-left:10px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .mock-body{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .col h4{margin:0 0 10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .card{background:#F7FAFA;border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:9px}
+  .card .l1{height:8px;border-radius:4px;background:#CBD6DA;width:78%}
+  .card .l2{height:7px;border-radius:4px;background:#E1E8EB;width:52%;margin-top:7px}
+  .card .chip{display:inline-block;margin-top:9px;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .c-site{background:var(--teal-l);color:var(--teal)} .c-ind{background:#EEF0F2;color:var(--muted)}
+  .c-ret{background:var(--amber-l);color:#A3610F} .c-won{background:#E8F5EE;color:#157347}
+  .mock-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .kpi{padding:12px 16px}
+  .kpi b{display:block;font-size:20px;letter-spacing:-.02em}
+  .kpi span{font-size:11.5px;color:var(--muted)}
+  .kpi+.kpi{border-left:1px solid var(--line)}
+
+  /* seções */
+  section{padding:72px 0;scroll-margin-top:68px}
+  .alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--amber);font-weight:750;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+  h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 14px}
+  .sub{color:var(--ink-2);max-width:40em;margin:0 0 40px;font-size:17px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .svc{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;transition:box-shadow .15s, transform .15s}
+  .alt .svc{background:var(--bg)}
+  .svc:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+  .ico{width:42px;height:42px;border-radius:11px;background:var(--teal-l);display:grid;place-items:center;margin-bottom:16px}
+  .ico svg{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .svc h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.01em}
+  .svc p{margin:0;color:var(--ink-2);font-size:15px}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;padding:22px 20px 20px;border-radius:var(--r);background:var(--teal-l)}
+  .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;
+               border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:15px;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:16.5px}
+  .step p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;margin:0;padding:0;list-style:none}
+  .why li{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:var(--ink-2)}
+  .why li b{color:var(--ink);display:block;margin-bottom:2px}
+  .why svg{flex:none;width:24px;height:24px;margin-top:2px;stroke:var(--amber);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+  /* contato */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+  .contact aside p{color:var(--ink-2);font-size:16.5px}
+  .contact aside ul{padding-left:18px;color:var(--ink-2);margin:18px 0 0}
+  .contact aside li{margin-bottom:6px}
+  form{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:28px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:13.5px;font-weight:650;margin:0 0 6px;color:var(--ink)}
+  .f{margin-bottom:16px}
+  input,select,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#FBFCFC;border:1.5px solid var(--line);
+       border-radius:10px;padding:11px 12px;outline:none;transition:border-color .12s, box-shadow .12s}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,110,110,.12)}
+  textarea{min-height:110px;resize:vertical}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:4px 0 20px}
+  .chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--teal)}
+  .chk a{color:var(--teal)}
+  .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14.5px}
+  .msg.ok{display:block;background:#E8F5EE;color:#125C39}
+  .msg.err{display:block;background:#FDECEC;color:#8E1B12}
+
+  /* privacidade */
+  details{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-top:40px}
+  summary{cursor:pointer;font-weight:700}
+  details p,details li{color:var(--ink-2);font-size:14.5px}
+
+  footer{padding:34px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .hero{padding:44px 0 40px}
+    .hero .wrap,.contact{grid-template-columns:1fr;gap:36px}
+    .grid4,.steps{grid-template-columns:1fr 1fr}
+    .why{grid-template-columns:1fr}
+    .nav ul{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .grid4,.steps,.row{grid-template-columns:1fr}
+    section{padding:52px 0}
+    .lead{font-size:17px}
+    .mock-body{grid-template-columns:1fr 1fr}
+    .mock-body .col:nth-child(3){display:none}
+    form{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="EmptyTech, início"><i></i><b>empty<span>tech</span></b></a>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#como">Como trabalhamos</a></li>
+      <li><a href="#porque">Por que a EmptyTech</a></li>
+    </ul>
+    <a class="btn btn-p" href="#contato">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Desenvolvimento de software · Brasília/DF</span>
+        <h1>Software sob medida para a rotina da <em>sua empresa</em>.</h1>
+        <p class="lead">Sistemas web, automações e sites para pequenas empresas que cresceram além das planilhas e das conversas soltas. Você fala direto com quem desenvolve, do primeiro levantamento ao suporte.</p>
+        <div class="ctas">
+          <a class="btn btn-p" href="#contato">Pedir orçamento</a>
+          <a class="btn btn-g" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="ok">
+          <span><b>✓</b> Proposta com escopo e prazo por escrito</span>
+          <span><b>✓</b> Entregas em etapas curtas</span>
+          <span><b>✓</b> LGPD desde o projeto</span>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-top"><i></i><i></i><i></i><b>Oportunidades</b></div>
+        <div class="mock-body">
+          <div class="col"><h4>Novo</h4>
+            <div class="card"><div class="l1"></div><div class="l2"></div><span class="chip c-site">pelo site</span></div>
+            <div class="card"><div class="l1"></div><div class="l2"></div><span class="chip c-ind">indicação</span></div>
+          </div>
+          <div class="col"><h4>Proposta</h4>
+            <div class="card"><div class="l1"></div><div class="l2"></div><span class="chip c-ret">retorno sexta</span></div>
+            <div class="card"><div class="l1"></div><div class="l2"></div><span class="chip c-ret">retorno dia 10</span></div>
+          </div>
+          <div class="col"><h4>Ganho</h4>
+            <div class="card"><div class="l1"></div><div class="l2"></div><span class="chip c-won">contrato</span></div>
+          </div>
+        </div>
+        <div class="mock-foot">
+          <div class="kpi"><b>5</b><span>oportunidades abertas</span></div>
+          <div class="kpi"><b>2</b><span>retornos esta semana</span></div>
+          <div class="kpi"><b>0</b><span>propostas esquecidas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="servicos">
+    <div class="wrap">
+      <p class="eyebrow">Serviços</p>
+      <h2>O que a EmptyTech faz</h2>
+      <p class="sub">Projetos sob encomenda, pensados para o tamanho e o orçamento de uma pequena empresa.</p>
+      <div class="grid4">
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+          <h3>Sistemas web sob encomenda</h3>
+          <p>Cadastros, CRMs, controles internos e áreas do cliente que funcionam no computador e no celular.</p>
+        </article>
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></div>
+          <h3>Automação e integrações</h3>
+          <p>Rotinas repetitivas, planilhas e avisos que passam a acontecer sozinhos, ligando os sistemas que você já usa.</p>
+        </article>
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div>
+          <h3>Sites e web design</h3>
+          <p>Sites institucionais rápidos e responsivos, com formulário de contato que chega organizado.</p>
+        </article>
+        <article class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></div>
+          <h3>Consultoria em tecnologia</h3>
+          <p>Diagnóstico de processos, escolha de ferramentas e acompanhamento técnico, por projeto ou por mês.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <p class="eyebrow">Como trabalhamos</p>
+      <h2>Do primeiro contato ao suporte, sem surpresa</h2>
+      <p class="sub">Cada etapa termina com algo que você vê, usa e aprova antes da próxima começar.</p>
+      <div class="steps">
+        <div class="step"><h3>Conversa e levantamento</h3><p>Entendemos a rotina, os problemas e o que precisa mudar.</p></div>
+        <div class="step"><h3>Proposta por escrito</h3><p>Escopo, prazo e valor definidos antes de qualquer linha de código.</p></div>
+        <div class="step"><h3>Entregas em etapas</h3><p>Partes do sistema chegam aos poucos, para você usar e ajustar cedo.</p></div>
+        <div class="step"><h3>Suporte e evolução</h3><p>Acompanhamento depois da entrega, com ajustes e novas funções quando fizer sentido.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="porque">
+    <div class="wrap">
+      <p class="eyebrow">Por que a EmptyTech</p>
+      <h2>Tecnologia do tamanho do seu negócio</h2>
+      <p class="sub">Uma empresa pequena atendendo empresas pequenas: decisões rápidas e conversa direta.</p>
+      <ul class="why">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><div><b>Atendimento direto</b>Você fala com quem desenvolve, sem intermediários.</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><div><b>Combinados registrados</b>Pedidos de mudança e aprovações ficam por escrito, com data.</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><div><b>Sem dependência de licença cara</b>Preferência por software livre e hospedagem de baixo custo.</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><div><b>Proteção de dados desde o projeto</b>Acesso por perfil, cópia de segurança e só os dados necessários.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact">
+        <aside>
+          <p class="eyebrow">Contato</p>
+          <h2>Conte o que sua empresa precisa</h2>
+          <p>Descreva o problema ou a ideia em poucas linhas. A EmptyTech retorna para marcar uma conversa e entender o cenário antes de qualquer proposta.</p>
+          <ul>
+            <li>Atendimento remoto para todo o Brasil</li>
+            <li>Reuniões presenciais em Brasília/DF</li>
+          </ul>
+        </aside>
+
+        <form id="form" novalidate>
+          <div class="row">
+            <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required></div>
+            <div class="f"><label for="retorno">E-mail ou WhatsApp</label><input id="retorno" name="retorno" autocomplete="email" required></div>
+          </div>
+          <div class="f"><label for="servico">Serviço de interesse</label>
+            <select id="servico" name="servico">
+              <option>Sistema web sob encomenda</option>
+              <option>Automação e integrações</option>
+              <option>Site institucional</option>
+              <option>Consultoria em tecnologia</option>
+              <option>Ainda não sei</option>
+            </select>
+          </div>
+          <div class="f"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" placeholder="Ex.: controlamos os clientes em planilhas e queremos um cadastro único com histórico de atendimentos." required></textarea></div>
+          <label class="chk"><input type="checkbox" id="aceite" required> <span>Li o <a href="#privacidade">aviso de privacidade</a> e entendo que meus dados serão usados só para responder a este pedido.</span></label>
+          <button class="btn btn-p" type="submit">Enviar pedido</button>
+          <div class="msg" id="msg" role="status"></div>
+        </form>
+      </div>
+
+      <details id="privacidade">
+        <summary>Aviso de privacidade</summary>
+        <p>Os dados enviados por este formulário (nome, e-mail ou WhatsApp e mensagem) são usados apenas para responder ao seu pedido e, se você quiser seguir, preparar uma proposta. O tratamento se apoia na Lei nº 13.709/2018 (LGPD), art. 7º, V: procedimentos preliminares relacionados a um contrato, a pedido do próprio titular.</p>
+        <ul>
+          <li>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</li>
+          <li>Se o pedido não virar projeto, os dados são apagados em até 6 meses.</li>
+          <li>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento, pelo mesmo canal de contato.</li>
+          <li>Este site não usa cookies de rastreamento nem ferramentas de análise de terceiros.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Empty Tecnology Ltda · CNPJ 62.180.391/0001-20 · Brasília/DF</span>
+    <span>© 2026 EmptyTech</span>
+  </div>
+</footer>
+
+<script>
+  // Endereço que recebe os pedidos do formulário. Vazio = formulário só valida e avisa.
+  const CONTATO = "heliobsb.almeida@icloud.com";
+
+  const form = document.getElementById("form");
+  const msg = document.getElementById("msg");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    msg.className = "msg";
+    if (!v("nome") || !v("retorno") || !v("mensagem")) {
+      msg.textContent = "Preencha nome, e-mail ou WhatsApp e mensagem.";
+      msg.className = "msg err"; return;
+    }
+    if (!document.getElementById("aceite").checked) {
+      msg.textContent = "Para enviar, confirme que leu o aviso de privacidade.";
+      msg.className = "msg err"; return;
+    }
+    if (!CONTATO) {
+      msg.textContent = "O canal de contato está sendo configurado. Tente novamente em breve.";
+      msg.className = "msg err"; return;
+    }
+    const assunto = `Pedido de orçamento: ${v("servico")}`;
+    const corpo = `Nome: ${v("nome")}\nRetorno: ${v("retorno")}\nServiço: ${v("servico")}\n\n${v("mensagem")}`;
+    window.location.href = `mailto:${CONTATO}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    msg.textContent = "Abrimos o seu aplicativo de e-mail com o pedido pronto. É só enviar.";
+    msg.className = "msg ok";
+  });
+</script>
+</body>
+</html>
